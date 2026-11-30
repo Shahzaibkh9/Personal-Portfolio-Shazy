@@ -1418,6 +1418,69 @@ html[data-mode='dev'] .tag-sphere-item {
   flex: none;
 }
 
+/* ─── Services ─── */
+.svc-card {
+  display: flex;
+  flex-direction: column;
+}
+.svc-grid > .svc-card:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}
+.svc-pitch {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 14px;
+}
+.svc-card .list-arrow,
+.svc-card .feat {
+  margin-bottom: 18px;
+}
+.svc-card .tags {
+  margin-top: auto;
+}
+.svc-cta {
+  margin-top: 18px;
+  align-self: flex-start;
+}
+.svc-process {
+  margin-top: 40px;
+  padding: 26px 28px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.svc-steps {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.svc-steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.92rem;
+}
+.svc-step-num {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.svc-note {
+  margin-top: 20px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
 /* ─── Contact ─── */
 .contact-grid {
   display: grid;
@@ -2131,6 +2194,10 @@ html[data-mode='dev'] .tag-sphere-item {
   .card-grid.three {
     grid-template-columns: 1fr;
   }
+  .card-grid.three.svc-grid,
+  .svc-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .sphere-box {
     max-width: 380px;
   }
@@ -2148,7 +2215,9 @@ html[data-mode='dev'] .tag-sphere-item {
     padding-right: 16px;
   }
   .card-grid.four,
-  .card-grid.two {
+  .card-grid.two,
+  .card-grid.three.svc-grid,
+  .svc-steps {
     grid-template-columns: 1fr;
   }
   .card {

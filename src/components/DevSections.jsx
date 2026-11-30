@@ -121,11 +121,58 @@ function Projects() {
   )
 }
 
+function Services() {
+  return (
+    <section id="services" className="section">
+      <div className="container">
+        <SectionHead mode={M} index={4} title="Services" sub="How I can help your business." />
+        <div className="card-grid three svc-grid">
+          {dev.services.map((s, i) => (
+            <TiltCard key={s.title} className="card svc-card reveal" max={6} style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
+              <div className="skill-ico">
+                <Icon name={s.icon} size={22} />
+              </div>
+              <h3>{s.title}</h3>
+              <p className="svc-pitch">{s.pitch}</p>
+              <ul className="feat">
+                {s.items.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+              <div className="tags">
+                {s.tags.map((t) => (
+                  <span key={t} className="tag">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <a href="#contact" className="text-link svc-cta">
+                Let's talk <Icon name="arrow" size={14} />
+              </a>
+            </TiltCard>
+          ))}
+        </div>
+        <div className="svc-process reveal">
+          <span className="eyebrow">How I work</span>
+          <ol className="svc-steps">
+            {dev.process.map((x, i) => (
+              <li key={x}>
+                <span className="svc-step-num">{i + 1}</span>
+                <span>{x}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Experience() {
   return (
     <section id="experience" className="section">
       <div className="container">
-        <SectionHead mode={M} index={4} title="Experience" sub="Building, founding and teaching." />
+        <SectionHead mode={M} index={5} title="Experience" sub="Building, founding and teaching." />
         <div className="timeline">
           {dev.experience.map((e, i) => (
             <div key={e.role + e.org} className="tl-item reveal" style={{ transitionDelay: `${i * 90}ms` }}>
@@ -157,7 +204,7 @@ function Approach() {
   return (
     <section className="section">
       <div className="container">
-        <SectionHead mode={M} index={5} title="My Approach" sub="Three priorities behind everything I build." />
+        <SectionHead mode={M} index={6} title="My Approach" sub="Three priorities behind everything I build." />
         <div className="card-grid three">
           {dev.approach.map((a, i) => (
             <TiltCard key={a.title} className="card approach reveal" style={{ transitionDelay: `${i * 100}ms` }}>
@@ -179,7 +226,7 @@ function Education() {
   return (
     <section id="education" className="section">
       <div className="container">
-        <SectionHead mode={M} index={6} title="Education" sub="Education & certifications." />
+        <SectionHead mode={M} index={7} title="Education" sub="Education & certifications." />
         <div className="card-grid two">
           <TiltCard className="card reveal" max={5}>
             <div className="skill-ico">
@@ -220,7 +267,7 @@ function Contact({ onToggle }) {
       <div className="container">
         <div className="cta-card has-term reveal">
           <div className="cta-copy">
-            <span className="eyebrow">07 — Contact</span>
+            <span className="eyebrow">08 — Contact</span>
             <h2>Let's work together.</h2>
             <p>{dev.connect}</p>
             <p className="cta-line">{dev.connectLine}</p>
@@ -239,6 +286,7 @@ export default function DevSections({ onToggle }) {
       <About />
       <Skills />
       <Projects />
+      <Services />
       <Experience />
       <Approach />
       <Education />

@@ -154,12 +154,63 @@ function Arsenal() {
   )
 }
 
+function Services() {
+  return (
+    <section id="services" className="section">
+      <div className="container">
+        <SectionHead mode={M} index={5} hackTitle="./services --list" sub="what I can do for you" />
+        <div className="card-grid three svc-grid">
+          {cyber.services.map((s, i) => (
+            <TiltCard key={s.title} className="card svc-card reveal" max={6} style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
+              <div className="card-top">
+                <span className="card-idx">SVC-0{i + 1}</span>
+                <Icon name={s.icon} size={26} className="card-ico" />
+              </div>
+              <h3>{s.title}</h3>
+              <p className="svc-pitch">{s.pitch}</p>
+              <ul className="list-arrow">
+                {s.items.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+              <div className="tags">
+                {s.tags.map((t) => (
+                  <span key={t} className="tag">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <a href="#contact" className="text-link svc-cta">
+                ./request_quote <Icon name="arrow" size={14} />
+              </a>
+            </TiltCard>
+          ))}
+        </div>
+        <div className="svc-process reveal">
+          <div className="mini-head">// engagement_workflow</div>
+          <ol className="svc-steps">
+            {cyber.process.map((x, i) => (
+              <li key={x}>
+                <span className="rm-node">{String(i + 1).padStart(2, '0')}</span>
+                <span>{x}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="svc-note">
+            <span className="accent">[!]</span> {cyber.servicesNote}
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Research() {
   const [open, setOpen] = useState(0)
   return (
     <section id="research" className="section">
       <div className="container">
-        <SectionHead mode={M} index={5} hackTitle="ls ./research" sub="security research interests" />
+        <SectionHead mode={M} index={6} hackTitle="ls ./research" sub="security research interests" />
         <div className="files">
           {cyber.research.map((r, i) => (
             <div key={r.file} className={`file reveal ${open === i ? 'open' : ''}`} style={{ transitionDelay: `${i * 80}ms` }}>
@@ -204,7 +255,7 @@ function EduFuture() {
   return (
     <section id="education" className="section">
       <div className="container">
-        <SectionHead mode={M} index={6} hackTitle="./education && ./roadmap" sub="education, certifications & future direction" />
+        <SectionHead mode={M} index={7} hackTitle="./education && ./roadmap" sub="education, certifications & future direction" />
         <div className="two-col">
           <div className="stack">
             <TiltCard className="card reveal" max={5}>
@@ -262,7 +313,7 @@ function Contact({ onToggle }) {
   return (
     <section id="contact" className="section">
       <div className="container">
-        <SectionHead mode={M} index={7} hackTitle="./connect.sh" sub="let's connect" />
+        <SectionHead mode={M} index={8} hackTitle="./connect.sh" sub="let's connect" />
         <div className="contact-grid">
           <div className="reveal">
             <p className="lead">{cyber.connect}</p>
@@ -285,6 +336,7 @@ export default function HackerSections({ onToggle }) {
       <Interests />
       <Experience />
       <Arsenal />
+      <Services />
       <Research />
       <Philosophy />
       <EduFuture />
