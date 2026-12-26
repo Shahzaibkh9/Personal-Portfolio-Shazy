@@ -7,7 +7,7 @@ import HackerSections from './components/HackerSections'
 import Hero from './components/Hero'
 import Nav from './components/Nav'
 import { NAME } from './data/content'
-import { initialMode, reducedMotion, saveMode } from './env'
+import { currentMode, reducedMotion, saveMode } from './env'
 
 const SWAP_AT = reducedMotion ? 150 : 800 // ms — content/theme swaps under the glitch
 const DONE_AT = reducedMotion ? 400 : 2200
@@ -34,12 +34,12 @@ function useReveal(dep) {
   }, [dep])
 }
 
-export default function App() {
-  const [target, setTarget] = useState(initialMode) // drives 3D + portrait (instant)
-  const [mode, setMode] = useState(initialMode) // drives content + theme (mid-glitch)
+export default function App({ skipGate = false }) {
+  const [target, setTarget] = useState(currentMode) // drives 3D + portrait (instant)
+  const [mode, setMode] = useState(currentMode) // drives content + theme (mid-glitch)
   const [overlay, setOverlay] = useState({ to: null, n: 0 })
   const [hint, setHint] = useState(false)
-  const [gate, setGate] = useState(true) // landing gate shown on every visit
+  const [gate, setGate] = useState(!skipGate) // landing gate shown on every visit
   const [entered, setEntered] = useState(0) // bumps when the gate opens → replays hero intro
   const [instant, setInstant] = useState(false) // landing choice → swap portrait/3D with no animation
   const busy = useRef(false)
@@ -73,9 +73,20 @@ export default function App() {
     setHint(true)
   }, [])
 
+  // arriving from the games page: jump to the section named in the address
+  useEffect(() => {
+    if (!skipGate) return
+    const el = document.getElementById(window.location.hash.slice(1))
+    if (el) el.scrollIntoView({ behavior: 'instant' })
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [skipGate])
+
   // lock page scroll while the gate is up
   useEffect(() => {
     document.documentElement.style.overflow = gate ? 'hidden' : ''
+    return () => {
+      document.documentElement.style.overflow = ''
+    }
   }, [gate])
 
   const toggle = useCallback(() => {

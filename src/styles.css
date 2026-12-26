@@ -2141,11 +2141,8 @@ html[data-mode='dev'] .tag-sphere-item {
   .card-grid.four {
     grid-template-columns: repeat(2, 1fr);
   }
-  .nav-links a {
-    padding: 8px 8px;
-  }
 }
-@media (max-width: 920px) {
+@media (max-width: 1180px) {
   .nav-links {
     display: none;
   }
@@ -2170,6 +2167,8 @@ html[data-mode='dev'] .tag-sphere-item {
     padding: 12px 8px;
     font-size: 1rem;
   }
+}
+@media (max-width: 920px) {
   .hero {
     padding-top: 96px;
   }

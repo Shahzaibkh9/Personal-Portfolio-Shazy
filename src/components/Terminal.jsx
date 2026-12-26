@@ -30,6 +30,7 @@ const COMMANDS = {
       '  experience  current role',
       '  education   degree & certs',
       '  contact     ways to reach me',
+      '  games       play something',
       '  dev         switch to developer mode',
       '  clear       clear the screen',
     ],
@@ -54,6 +55,7 @@ const COMMANDS = {
       '  experience  where I have worked',
       '  education   degree & certificates',
       '  contact     how to reach me',
+      '  games       play something I made',
       '  hacker      switch to hacker mode',
       '  clear       clear the screen',
     ],
@@ -130,6 +132,10 @@ export default function Terminal({ onToggle, variant = 'kali' }) {
     if (!base) return []
     if (base === 'clear') return null
     if (base === 'date') return [new Date().toString()]
+    if (base === 'games' || base === 'play') {
+      setTimeout(() => (window.location.hash = '/games'), 250)
+      return ['loading games…']
+    }
     if (SWITCH[variant].includes(base)) {
       setTimeout(onToggle, 250)
       return [variant === 'kali' ? 'switching identity…' : 'Switching to hacker mode…']

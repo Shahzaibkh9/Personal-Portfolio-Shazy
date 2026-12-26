@@ -9,6 +9,7 @@ const NAV = {
     { id: 'skills', label: 'arsenal' },
     { id: 'services', label: 'services' },
     { id: 'research', label: 'research' },
+    { id: '/games', label: 'games' },
     { id: 'contact', label: 'contact' },
   ],
   dev: [
@@ -17,6 +18,7 @@ const NAV = {
     { id: 'projects', label: 'Projects' },
     { id: 'services', label: 'Services' },
     { id: 'experience', label: 'Experience' },
+    { id: '/games', label: 'Games' },
     { id: 'contact', label: 'Contact' },
   ],
 }

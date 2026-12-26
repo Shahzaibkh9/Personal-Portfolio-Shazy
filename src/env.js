@@ -16,10 +16,10 @@ export const webglOK = (() => {
   }
 })()
 
-export const initialMode = (() => {
+export const currentMode = () => {
   const m = typeof document !== 'undefined' && document.documentElement.getAttribute('data-mode')
   return m === 'dev' ? 'dev' : 'hacker'
-})()
+}
 
 export const saveMode = (m) => {
   try {
